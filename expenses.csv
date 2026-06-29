@@ -1,0 +1,6 @@
+id,amount,category,description,expense_date
+1,145.0,stationary,books,29-06-2026
+2,70.0,medical ,odomos ,29-06-2026
+3,40.0,transport ,bus ,29-06-2026
+4,20.0,transport ,auto ,29-06-2026
+5,40.0,food,tea,29-06-2026
