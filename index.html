@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Expense Tracker</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>💰 Expense Tracker</h1>
+
+    <div class="summary-card">
+
+        <h2>Total Expenses</h2>
+
+        <h1>₹{{ "%.2f"|format(total) }}</h1>
+
+    </div>
+
+    <div class="top-buttons">
+
+        <a href="/export">
+            <button class="export-btn">
+                Download CSV
+            </button>
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Add Expense</h2>
+
+        <form method="POST">
+
+            <input
+            type="number"
+            name="amount"
+            placeholder="Amount"
+            step="0.01"
+            required>
+
+            <input
+            type="text"
+            name="category"
+            placeholder="Category"
+            required>
+
+            <input
+            type="text"
+            name="description"
+            placeholder="Description"
+            required>
+
+            <button type="submit">
+                Add Expense
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Search Expenses</h2>
+
+        <form method="GET">
+
+            <input
+            type="text"
+            name="search"
+            placeholder="Search description/category"
+            value="{{ search }}">
+
+            <select name="category">
+
+                <option value="">
+                    All Categories
+                </option>
+
+                {% for cat in categories %}
+
+                <option
+                value="{{ cat['category'] }}"
+                {% if selected_category==cat['category'] %}
+                selected
+                {% endif %}
+                >
+
+                {{ cat['category'] }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Expense History</h2>
+
+        <table>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Actions</th>
+
+            </tr>
+
+            {% if expenses %}
+
+            {% for expense in expenses %}
+
+            <tr>
+
+                <td>{{ expense['id'] }}</td>
+
+                <td class="amount">
+
+                    ₹{{ expense['amount'] }}
+
+                </td>
+
+                <td>
+
+                    {{ expense['category'] }}
+
+                </td>
+
+                <td>
+
+                    {{ expense['description'] }}
+
+                </td>
+
+                <td>
+
+                    {{ expense['expense_date'] }}
+
+                </td>
+
+                <td>
+
+                    <a href="/edit/{{ expense['id'] }}">
+
+                        <button class="edit-btn">
+
+                            Edit
+
+                        </button>
+
+                    </a>
+
+                    <a
+                    href="/delete/{{ expense['id'] }}"
+                    onclick="return confirm('Delete this expense?');">
+
+                        <button class="delete-btn">
+
+                            Delete
+
+                        </button>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="6">
+
+                    No expenses found.
+
+                </td>
+
+            </tr>
+
+            {% endif %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
